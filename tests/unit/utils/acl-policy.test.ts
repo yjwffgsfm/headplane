@@ -189,8 +189,8 @@ describe("parsePolicy", () => {
     const result = parsePolicy("[]");
     expect(result).toEqual({
       ok: false,
-      error: "The policy must be a JSON object",
-      diagnostics: [{ from: 0, to: 2, message: "The policy must be a JSON object" }],
+      error: "策略必须是一个 JSON 对象",
+      diagnostics: [{ from: 0, to: 2, message: "策略必须是一个 JSON 对象" }],
     });
   });
 

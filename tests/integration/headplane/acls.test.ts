@@ -56,7 +56,7 @@ describe("the ACL policy on a real tailnet", () => {
 
     expect(statusOf(result)).toBe(400);
     expect(result).toMatchObject({
-      data: { errors: { form: expect.stringMatching(/^Syntax error: .* at line 1, column 11$/) } },
+      data: { errors: { form: expect.stringMatching(/^语法错误：.* at line 1, column 11$/) } },
     });
     expect(await tailnet.api.policy.get()).toEqual(before);
   });
@@ -105,7 +105,7 @@ describe.for(testedVersions())("where Headscale %s keeps the policy", (version) 
     const result = await save(ALLOW_ALL);
     expect(statusOf(result)).toBe(403);
     expect(result).toMatchObject({
-      data: { errors: { form: expect.stringContaining("The ACL policy is read-only.") } },
+      data: { errors: { form: expect.stringContaining("ACL 策略为只读。") } },
     });
 
     const path = join(dirname(tailnet.server.configPath), "policy.json");
@@ -125,7 +125,7 @@ describe.for(testedVersions())("where Headscale %s keeps the policy", (version) 
 
     expect(statusOf(result)).toBe(400);
     expect(result).toMatchObject({
-      data: { errors: { form: expect.stringContaining("Grants need Headscale 0.29 or newer.") } },
+      data: { errors: { form: expect.stringContaining("Grant 需要 Headscale 0.29 或更高版本。") } },
     });
   });
 

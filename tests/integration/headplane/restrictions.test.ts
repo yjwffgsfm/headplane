@@ -76,7 +76,7 @@ describe.for(testedVersions())("sign-in restrictions on Headscale %s", (version)
 
     expect(statusOf(result)).toBe(403);
     expect(result).toMatchObject({
-      data: { errors: { form: "The Headscale configuration is read-only." } },
+      data: { errors: { form: "Headscale 配置为只读。" } },
     });
     expect(await readFile(tailnet.server.configPath, "utf8")).toBe(before);
   });
@@ -85,7 +85,7 @@ describe.for(testedVersions())("sign-in restrictions on Headscale %s", (version)
     const result = await restriction({ intent: "remove", type: "user", value: "nobody@x.test" });
 
     expect(statusOf(result)).toBe(400);
-    expect(result).toMatchObject({ data: { errors: { form: "This user isn't in the list." } } });
+    expect(result).toMatchObject({ data: { errors: { form: "该用户不在列表中。" } } });
   });
 
   test("a domain restriction keeps other domains out until it's removed", async () => {

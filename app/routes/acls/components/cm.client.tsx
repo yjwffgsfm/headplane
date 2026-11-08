@@ -23,8 +23,8 @@ export function Editor(props: EditorProps) {
   const status = !parsed.ok
     ? { Icon: CircleX, label: parsed.error, className: "text-bad" }
     : isEmpty
-      ? { Icon: CircleDashed, label: "No policy yet", className: "text-muted" }
-      : { Icon: CircleCheck, label: "Valid HuJSON", className: "text-ok" };
+      ? { Icon: CircleDashed, label: "暂无策略", className: "text-muted" }
+      : { Icon: CircleCheck, label: "HuJSON 有效", className: "text-ok" };
 
   return (
     <div className="text-sm">
@@ -32,7 +32,7 @@ export function Editor(props: EditorProps) {
         fallback={
           <div className="flex flex-col items-center gap-2.5 py-8">
             <CircleX />
-            <p className="text-lg font-semibold">Failed to load the editor.</p>
+            <p className="text-lg font-semibold">编辑器加载失败。</p>
           </div>
         }
       >
@@ -51,7 +51,7 @@ export function Editor(props: EditorProps) {
             type="button"
           >
             <Braces className="size-4" />
-            Format
+            格式化
           </Button>
         </div>
         <CodeMirror
@@ -91,7 +91,7 @@ export function Differ(props: DifferProps) {
       {props.left === props.right ? (
         <div className="flex flex-col items-center gap-2.5 py-8">
           <BookCopy />
-          <p className="text-lg font-semibold">No changes</p>
+          <p className="text-lg font-semibold">没有更改</p>
         </div>
       ) : (
         <div className="h-editor">
@@ -99,7 +99,7 @@ export function Differ(props: DifferProps) {
             fallback={
               <div className="flex flex-col items-center gap-2.5 py-8">
                 <CircleX />
-                <p className="text-lg font-semibold">Failed to load the editor.</p>
+                <p className="text-lg font-semibold">编辑器加载失败。</p>
               </div>
             }
           >

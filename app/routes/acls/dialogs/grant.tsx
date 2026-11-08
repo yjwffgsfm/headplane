@@ -38,53 +38,51 @@ export default function GrantDialog({
     <EditorDialog
       description={
         <>
-          Grants allow traffic from a set of sources to a set of destinations. Unlike access rules,
-          ports and protocols are set separately from the destination. App capabilities are kept but
-          can only be edited in the file. See the{" "}
+          Grant 允许流量从一组来源到达一组目标。与访问规则不同，端口和协议与目标分开设置。应用能力会被保留，但只能在文件中编辑。完整语法参见{" "}
           <Link external styled to="https://tailscale.com/kb/1324/grants">
-            Tailscale grants guide
-          </Link>{" "}
-          for the full syntax.
+            Tailscale Grant 指南
+          </Link>
+          。
         </>
       }
       isDisabled={isInvalid}
       isOpen={isOpen}
       onSubmit={() => onSave(draft)}
       setIsOpen={setIsOpen}
-      submitLabel={grant ? "Update grant" : "Add grant"}
-      title={grant ? "Edit grant" : "New grant"}
+      submitLabel={grant ? "更新 Grant" : "添加 Grant"}
+      title={grant ? "编辑 Grant" : "新建 Grant"}
     >
       <TokenList
-        description="Groups, tags, hosts, users or autogroups allowed to initiate the connection."
-        emptyText="No sources yet"
-        label="Sources"
+        description="允许发起连接的组、标签、主机、用户或自动组。"
+        emptyText="尚未添加来源"
+        label="来源"
         onChange={(src) => setDraft({ ...draft, src })}
         placeholder="group:eng"
         suggestions={sources}
         values={draft.src}
       />
       <TokenList
-        description="Where the traffic is allowed to go, without a port."
-        emptyText="No destinations yet"
-        label="Destinations"
+        description="流量允许到达的位置，不含端口。"
+        emptyText="尚未添加目标"
+        label="目标"
         onChange={(dst) => setDraft({ ...draft, dst })}
         placeholder="tag:web"
         suggestions={destinations}
         values={draft.dst}
       />
       <TokenList
-        description="Ports and protocols, for example tcp:443 or * for everything."
-        emptyText="No ports yet"
-        label="Ports and protocols"
+        description="端口和协议，例如 tcp:443，或用 * 表示全部。"
+        emptyText="尚未添加端口"
+        label="端口和协议"
         onChange={(ip) => setDraft({ ...draft, ip })}
         placeholder="tcp:443"
         suggestions={IP_SUGGESTIONS}
         values={draft.ip}
       />
       <TokenList
-        description="Optional. Tags of the subnet routers or exit nodes the traffic must go through. For exit nodes, use autogroup:internet as the destination. Only tags are allowed."
-        emptyText="Traffic is not routed through a specific node"
-        label="Via"
+        description="可选。流量必须经过的子网路由器或出口节点的标签。对于出口节点，请使用 autogroup:internet 作为目标。仅允许使用标签。"
+        emptyText="流量不经过特定节点路由"
+        label="经由"
         onChange={(via) => setDraft({ ...draft, via })}
         placeholder="tag:router"
         suggestions={sources.filter((source) => source.startsWith("tag:"))}

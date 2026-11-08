@@ -58,8 +58,8 @@ describe("DNS settings", () => {
   });
 
   test.for([
-    { nameserver: "9.9.9.9", error: "This nameserver is already in the list." },
-    { nameserver: "dns.example.com", error: "Enter an IPv4 or IPv6 address." },
+    { nameserver: "9.9.9.9", error: "该名称服务器已在列表中。" },
+    { nameserver: "dns.example.com", error: "请输入 IPv4 或 IPv6 地址。" },
   ])("refuses $nameserver as a nameserver", async ({ nameserver, error }) => {
     await dns({ intent: "add_ns", nameserver: "9.9.9.9" });
     const before = await written();
@@ -91,7 +91,7 @@ describe("DNS settings", () => {
     expect((await written()).search_domains).toEqual(["lab.example", "corp.example"]);
 
     const duplicate = await dns({ intent: "add_domain", domain: "corp.example" });
-    expect(errorsOf(duplicate)).toEqual({ domain: "This search domain is already in the list." });
+    expect(errorsOf(duplicate)).toEqual({ domain: "该搜索域已在列表中。" });
 
     await dns({ intent: "remove_domain", domain: "lab.example" });
     expect((await written()).search_domains).toEqual(["corp.example"]);
@@ -102,36 +102,36 @@ describe("DNS settings", () => {
     {
       intent: "remove_ns",
       nameserver: "192.0.2.1",
-      error: "This nameserver isn't in the list anymore.",
+      error: "该名称服务器已不在列表中。",
     },
     {
       intent: "move_ns",
       nameserver: "192.0.2.1",
       direction: "up",
-      error: "This nameserver isn't in the list anymore.",
+      error: "该名称服务器已不在列表中。",
     },
     {
       intent: "remove_domain",
       domain: "gone.example",
-      error: "This search domain isn't in the list anymore.",
+      error: "该搜索域已不在列表中。",
     },
     {
       intent: "move_domain",
       domain: "gone.example",
       direction: "up",
-      error: "This search domain isn't in the list anymore.",
+      error: "该搜索域已不在列表中。",
     },
     {
       intent: "move_domain",
       domain: "corp.example",
       direction: "down",
-      error: "This search domain is already at the bottom.",
+      error: "该搜索域已在列表底部。",
     },
     {
       intent: "remove_record",
       type: "A",
       name: "gone.tailnet.test",
-      error: "This record isn't in the list anymore.",
+      error: "该记录已不在列表中。",
     },
   ])("refuses $intent of something that isn't there to change", async ({ error, ...form }) => {
     const before = await written();
@@ -151,7 +151,7 @@ describe("DNS settings", () => {
 
     const removed = await dns({ intent: "remove_ns", nameserver: last });
     expect(errorsOf(removed)).toEqual({
-      form: "Overriding local DNS needs a global nameserver. Turn off the override first.",
+      form: "覆盖本地 DNS 需要全局名称服务器。请先关闭覆盖。",
     });
     expect((await written()).nameservers.global).toEqual([last]);
 
@@ -164,7 +164,7 @@ describe("DNS settings", () => {
 
     const enabled = await dns({ intent: "override_dns", enabled: "true" });
     expect(errorsOf(enabled)).toEqual({
-      form: "Add a global nameserver before overriding local DNS.",
+      form: "请先添加全局名称服务器，再覆盖本地 DNS。",
     });
     expect((await written()).override_local_dns).toBe(false);
   });
@@ -184,19 +184,19 @@ describe("DNS settings", () => {
       type: "A",
       name: "v4.tailnet.test",
       value: "fd7a::1",
-      error: { value: "Enter an IPv4 address." },
+      error: { value: "请输入 IPv4 地址。" },
     },
     {
       type: "AAAA",
       name: "v6.tailnet.test",
       value: "100.64.0.1",
-      error: { value: "Enter an IPv6 address." },
+      error: { value: "请输入 IPv6 地址。" },
     },
     {
       type: "CNAME",
       name: "c.tailnet.test",
       value: "a.tailnet.test",
-      error: { type: "Choose a record type." },
+      error: { type: "请选择记录类型。" },
     },
   ])("refuses a $type record of $value", async ({ type, name, value, error }) => {
     const result = await dns({ intent: "add_record", type, name, value });
@@ -213,7 +213,7 @@ describe("DNS settings", () => {
       value: "100.64.9.3",
     });
 
-    expect(errorsOf(result)).toEqual({ name: "This domain already has an A record." });
+    expect(errorsOf(result)).toEqual({ name: "该域名已有 A 记录。" });
     const records = JSON.parse(await readFile(tailnet.server.recordsPath, "utf8"));
     expect(records.filter((r: { name: string }) => r.name === "dup.tailnet.test")).toEqual([
       { type: "A", name: "dup.tailnet.test", value: "100.64.9.2" },
@@ -362,7 +362,7 @@ describe("DNS settings Headplane can't change", () => {
     });
 
     expect(statusOf(result)).toBe(403);
-    expect(errorsOf(result)).toEqual({ form: "The Headscale configuration is read-only." });
+    expect(errorsOf(result)).toEqual({ form: "Headscale 配置为只读。" });
     expect(await readFile(configPath, "utf8")).toBe(before);
   });
 
@@ -381,7 +381,7 @@ describe("DNS settings Headplane can't change", () => {
 
     expect(statusOf(result)).toBe(403);
     expect(errorsOf(result)).toEqual({
-      form: "DNS records can only be changed through dns.extra_records_path.",
+      form: "只能通过 dns.extra_records_path 更改 DNS 记录。",
     });
     expect(await readFile(configPath, "utf8")).toBe(before);
   });

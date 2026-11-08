@@ -24,20 +24,20 @@ export const aclAction = createAction({
       fields: {
         policy: v.pipe(
           v.string(),
-          v.check((value) => value.trim().length > 0, "The policy can't be empty."),
+          v.check((value) => value.trim().length > 0, "策略不能为空。"),
         ),
       },
       async handler(input, { api, capabilities }) {
         const parsed = parsePolicy(input.policy);
         if (!parsed.ok) {
-          return invalid({ form: `Syntax error: ${parsed.error}` });
+          return invalid({ form: `语法错误：${parsed.error}` });
         }
 
         // Older Headscale only says `unknown field "grants"`.
         const hasGrants = parsed.policy.keyOrder.includes("grants");
         if (hasGrants && !capabilities.policySupportsGrants) {
           throw new ActionError(
-            "Grants need Headscale 0.29 or newer. Remove the `grants` section or upgrade Headscale.",
+            "Grant 需要 Headscale 0.29 或更高版本。请移除 `grants` 部分或升级 Headscale。",
           );
         }
 
@@ -50,7 +50,7 @@ export const aclAction = createAction({
 
           if (error.data.rawData.includes("update is disabled")) {
             throw new ActionError(
-              "The ACL policy is read-only. Set `policy.mode` to `database` in your Headscale configuration to edit it.",
+              "ACL 策略为只读。请在 Headscale 配置中将 `policy.mode` 设置为 `database` 以进行编辑。",
               403,
             );
           }
@@ -61,13 +61,13 @@ export const aclAction = createAction({
           );
           if (typeof message === "string" && prefix) {
             const detail = message.slice(message.indexOf(prefix) + prefix.length).trim();
-            return invalid({ form: `Syntax error: ${detail}` });
+            return invalid({ form: `语法错误：${detail}` });
           }
 
           throw error;
         }
 
-        return ok("Policy updated");
+        return ok("策略已更新");
       },
     },
   },

@@ -91,7 +91,7 @@ export default function Select({
               )}
             >
               <Combobox.Empty className="text-muted px-3 py-2 text-sm empty:hidden">
-                No results found.
+                没有匹配结果。
               </Combobox.Empty>
               <Combobox.List>
                 {(item: SelectItem) => (

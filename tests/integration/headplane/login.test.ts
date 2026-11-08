@@ -38,14 +38,14 @@ describe.for(testedVersions())("API key sign-in on Headscale %s", (version) => {
   test("a key Headscale doesn't know is refused", async () => {
     expect(await signIn(app, { api_key: "not-a-real-key" })).toEqual({
       success: false,
-      message: "That API key is invalid or has expired.",
+      message: "该 API 密钥无效或已过期。",
     });
   });
 
   test.for<Record<string, string>>([{}, { api_key: "" }])(
     "asks for a key when none is given (%o)",
     async (form) => {
-      expect(await signIn(app, form)).toEqual({ success: false, message: "Enter an API key." });
+      expect(await signIn(app, form)).toEqual({ success: false, message: "请输入 API 密钥。" });
     },
   );
 
@@ -61,7 +61,7 @@ describe.for(testedVersions())("API key sign-in on Headscale %s", (version) => {
 
     expect(await signIn(app, { api_key: `${apiKey.slice(0, 10)}\n${apiKey.slice(10)}` })).toEqual({
       success: false,
-      message: "That API key is invalid or has expired.",
+      message: "该 API 密钥无效或已过期。",
     });
   });
 });
@@ -73,6 +73,6 @@ test("explains when Headscale can't be reached", async () => {
 
   expect(await signIn(app, { api_key: "hskey-api-anything" })).toEqual({
     success: false,
-    message: "Couldn't check the API key. See the server logs.",
+    message: "无法验证 API 密钥。请查看服务器日志。",
   });
 });

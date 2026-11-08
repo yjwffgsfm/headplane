@@ -403,18 +403,18 @@ export async function takeScreenshots(version: HeadscaleVersion, port: number) {
 
     // Cropped to the form, since the animated grid beside it is random.
     await page.goto(`${base}/login`);
-    const heading = page.getByRole("heading", { name: "Sign in to Headplane" });
-    const signIn = page.getByRole("button", { name: "Sign in" });
+    const heading = page.getByRole("heading", { name: "登录 Headplane" });
+    const signIn = page.getByRole("button", { name: "使用 API 密钥登录" });
     await shoot(page, replace, "login-banner", { clip: () => around(heading, signIn) });
 
     // Alice signs in first and becomes the owner. With no email on her
     // Headscale user, Headplane asks which one is hers.
     await signInWithSso(page, base, ssoEmail(homelab.users[0]));
-    await page.getByRole("heading", { name: "Link your account" }).waitFor();
+    await page.getByRole("heading", { name: "关联你的账号" }).waitFor();
     await shoot(page, replace, "link", { clip: shellCard(page) });
     await page.getByRole("combobox").click();
     await page.getByRole("option", { name: homelab.users[0].name, exact: true }).click();
-    await page.getByRole("button", { name: "Link account" }).click();
+    await page.getByRole("button", { name: "关联账号" }).click();
     await page.waitForURL((url) => !url.pathname.endsWith("/link"));
 
     // Bob and Carol join as members, linked to their Headscale users by email,
@@ -423,7 +423,7 @@ export async function takeScreenshots(version: HeadscaleVersion, port: number) {
       const other = await newPage(browser);
       await signInWithSso(other, base, ssoEmail(user));
       if (user.name === "bob") {
-        await other.getByRole("heading", { name: "Connect your devices" }).waitFor();
+        await other.getByRole("heading", { name: "连接你的设备" }).waitFor();
         await shoot(other, replace, "home", { clip: shellCard(other) });
       }
 
@@ -438,7 +438,7 @@ export async function takeScreenshots(version: HeadscaleVersion, port: number) {
         await page.goto(`${base}/machines`);
         await page.getByText("Windows").waitFor({ timeout: 1000 });
         const agentRow = page.getByRole("row").filter({ hasText: "headplane-agent" });
-        await agentRow.getByText("Connected").waitFor({ timeout: 1000 });
+        await agentRow.getByText("在线").waitFor({ timeout: 1000 });
       },
       { timeout: 180_000, interval: 2000 },
     );
@@ -458,24 +458,24 @@ export async function takeScreenshots(version: HeadscaleVersion, port: number) {
     }
 
     await page.goto(`${base}/settings/auth-keys`);
-    await page.getByRole("button", { name: "Create key" }).click();
+    await page.getByRole("button", { name: "创建密钥" }).click();
     await page.getByRole("dialog").waitFor();
     await shoot(page, replace, "auth-key-dialog", { clip: dialog(page) });
 
     await page.goto(`${base}/machines`);
-    await page.getByRole("button", { name: "Add machine" }).click();
+    await page.getByRole("button", { name: "添加设备" }).click();
     await page.getByRole("menu").waitFor();
     await shoot(page, replace, "add-machine");
 
     await page.goto(`${base}/machines/${nodeId("bob-pi")}`);
-    await page.getByRole("button", { name: "Edit routes" }).click();
+    await page.getByRole("button", { name: "编辑路由设置" }).click();
     await page.getByRole("dialog").waitFor();
     await shoot(page, replace, "routes", { clip: dialog(page) });
 
     await page.goto(`${base}/users`);
     const bobRow = page.getByRole("row").filter({ hasText: homelab.users[1].displayName });
     await bobRow.getByRole("button").last().click();
-    await page.getByRole("menuitem", { name: "Change role" }).click();
+    await page.getByRole("menuitem", { name: "更改角色" }).click();
     await page.getByRole("dialog").waitFor();
     await shoot(page, replace, "users-role", { clip: dialog(page) });
 
@@ -487,7 +487,7 @@ export async function takeScreenshots(version: HeadscaleVersion, port: number) {
     // text. They change every run.
     await page.goto(`${base}/ssh/grafana?user=alice`);
     await page
-      .getByText(/Joining Tailnet|Connecting to/)
+      .getByText(/正在加入 Tailnet|正在连接到/)
       .waitFor({ state: "hidden", timeout: 120_000 });
     await page.keyboard.type("fastfetch\n");
     await page.waitForTimeout(2000);

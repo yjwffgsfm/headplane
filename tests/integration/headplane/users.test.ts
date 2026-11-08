@@ -72,7 +72,7 @@ describe("creating users", () => {
     await tailnet.user(name("frank"));
 
     expect(await act({ intent: "create", name: name("frank") })).toMatchObject({
-      data: { errors: { form: `A user named ${name("frank")} already exists.` } },
+      data: { errors: { form: `用户 ${name("frank")} 已存在。` } },
     });
   });
 
@@ -102,7 +102,7 @@ describe("renaming users", () => {
     const result = await act({ intent: "rename", headscale_user_id: user.id, name: name("judy") });
 
     expect(result).toMatchObject({
-      data: { errors: { form: `A user named ${name("judy")} already exists.` } },
+      data: { errors: { form: `用户 ${name("judy")} 已存在。` } },
     });
     expect((await tailnet.api.users.list({ id: user.id }))[0].name).toBe(name("ivan"));
   });
@@ -160,7 +160,7 @@ describe("roles", () => {
     );
 
     expect(result).toMatchObject({
-      data: { errors: { form: "Transfer ownership to change the owner's role." } },
+      data: { errors: { form: "请转移所有权以更改所有者的角色。" } },
     });
     expect((await headplaneUser(owner.userId))?.role).toBe("owner");
   });
@@ -182,7 +182,7 @@ describe("transferring ownership", () => {
 
     // Only the new owner can hand it back.
     expect(await act({ intent: "transfer", headplane_user_id: owner.userId })).toMatchObject({
-      data: { errors: { form: "Only the owner can transfer ownership." } },
+      data: { errors: { form: "只有所有者可以转移所有权。" } },
     });
     expect(
       statusOf(await act({ intent: "transfer", headplane_user_id: owner.userId }, admin.cookie)),
@@ -191,7 +191,7 @@ describe("transferring ownership", () => {
 
   test("refuses a transfer to yourself or to an account that's gone", async () => {
     expect(await act({ intent: "transfer", headplane_user_id: owner.userId })).toMatchObject({
-      data: { errors: { form: "You already own Headplane." } },
+      data: { errors: { form: "你已经是 Headplane 的所有者。" } },
     });
     expect(statusOf(await act({ intent: "transfer", headplane_user_id: "missing" }))).toBe(404);
     expect((await headplaneUser(owner.userId))?.role).toBe("owner");
@@ -247,7 +247,7 @@ describe("linking accounts to Headscale users", () => {
     });
 
     expect(result).toMatchObject({
-      data: { errors: { form: "That Headscale user no longer exists." } },
+      data: { errors: { form: "该 Headscale 用户已不存在。" } },
     });
     expect((await headplaneUser(member.userId))?.headscale_user_id).toBeNull();
   });
@@ -321,7 +321,7 @@ describe("groups", () => {
       groups: ["group:eng", "Admins"],
     });
 
-    expect(result).toMatchObject({ data: { errors: { form: "Invalid group name: Admins" } } });
+    expect(result).toMatchObject({ data: { errors: { form: "无效的组名：Admins" } } });
     expect(await groups()).toEqual({ "group:eng": ["uma@"] });
   });
 });

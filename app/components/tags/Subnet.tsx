@@ -11,17 +11,14 @@ export function SubnetTag({ isEnabled, count }: SubnetTagProps) {
     <Tooltip
       content={
         isEnabled ? (
-          <>This machine advertises subnet routes.</>
+          <>该设备通告了子网路由。</>
         ) : (
-          <>
-            This machine has subnet routes waiting for approval. Review them from "Edit route
-            settings" in the machine's menu.
-          </>
+          <>该设备有等待批准的子网路由。可在设备菜单的「编辑路由设置」中审核。</>
         )
       }
     >
       <Chip
-        text={`${count} ${count === 1 ? "subnet" : "subnets"}`}
+        text={`${count} 条子网路由`}
         variant={isEnabled ? "neutral" : "warn"}
       />
     </Tooltip>

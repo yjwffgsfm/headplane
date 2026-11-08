@@ -44,21 +44,21 @@ export default function AutoApproverDialog({
 
   return (
     <EditorDialog
-      description="Routes and exit nodes advertised by these users, groups or tags are approved without manual review."
+      description="由这些用户、组或标签通告的路由和出口节点无需人工审核即可获批。"
       isDisabled={isInvalid}
       isOpen={isOpen}
       onSubmit={() => onSave(isExitNode ? null : trimmedRoute, draft)}
       setIsOpen={setIsOpen}
-      submitLabel={isNew ? "Add approvers" : "Update approvers"}
-      title={isNew ? "New auto approver" : "Edit auto approver"}
+      submitLabel={isNew ? "添加批准者" : "更新批准者"}
+      title={isNew ? "新建自动批准器" : "编辑自动批准器"}
     >
       {isNew ? (
         <Select
           items={[
-            { value: "route", label: "Subnet route" },
-            { value: "exit", label: "Exit node" },
+            { value: "route", label: "子网路由" },
+            { value: "exit", label: "出口节点" },
           ]}
-          label="Approve"
+          label="批准对象"
           onValueChange={(value) => {
             const exit = value === "exit";
             setIsExitNode(exit);
@@ -72,20 +72,20 @@ export default function AutoApproverDialog({
         <Input
           errorMessage={
             isDuplicate
-              ? "This route already has approvers."
-              : "Enter an IPv4 or IPv6 prefix, for example 10.0.0.0/8."
+              ? "该路由已有批准者。"
+              : "请输入 IPv4 或 IPv6 前缀，例如 10.0.0.0/8。"
           }
           invalid={trimmedRoute.length > 0 && routeIsInvalid}
-          label="Route"
+          label="路由"
           onChange={setRoute}
           placeholder="10.0.0.0/8"
           value={route}
         />
       )}
       <TokenList
-        description="Users, groups or tags whose machines are approved."
-        emptyText="No approvers yet"
-        label="Approvers"
+        description="设备会被自动批准的用户、组或标签。"
+        emptyText="尚未添加批准者"
+        label="批准者"
         onChange={setDraft}
         placeholder="tag:router"
         suggestions={suggestions}

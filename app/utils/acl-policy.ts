@@ -133,7 +133,7 @@ export function parsePolicy(raw: string): ParseResult {
 
 export function formatPolicy(raw: string): FormatResult {
   if (raw.trim().length === 0) {
-    return { ok: false, error: "The policy is empty" };
+    return { ok: false, error: "策略内容为空" };
   }
 
   const result = parseHuJson(raw);
@@ -200,7 +200,7 @@ function parseHuJson(raw: string): HuJsonResult {
   }
 
   if (tree?.type !== "object") {
-    const message = "The policy must be a JSON object";
+    const message = "策略必须是一个 JSON 对象";
     return { ok: false, error: message, diagnostics: [{ from: 0, to: raw.length, message }] };
   }
 

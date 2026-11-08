@@ -59,7 +59,7 @@ describe("linking an account to a Headscale user", () => {
 
     expect(statusOf(result)).toBe(400);
     expect(result).toMatchObject({
-      data: { message: "That user can't be linked anymore. Pick another." },
+      data: { message: "该用户无法再关联了，请选择其他用户。" },
     });
     expect(await linkedTo(admin.userId)).toBeFalsy();
   });

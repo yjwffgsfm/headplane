@@ -102,7 +102,7 @@ describe.for(testedVersions())("single sign-on with Headscale %s", (version) => 
 
     expect(statusOf(result)).toBe(403);
     expect(result).toMatchObject({
-      data: { errors: { form: "Users managed by OIDC can't be renamed." } },
+      data: { errors: { form: "由 OIDC 管理的用户无法重命名。" } },
     });
     expect((await tailnet.api.users.list({ id: user.id }))[0].name).toBe(user.name);
   });
