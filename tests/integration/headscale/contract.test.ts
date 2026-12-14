@@ -79,7 +79,7 @@ for (const version of testedVersions()) {
 
     test("an API key that can't be a header never reaches Headscale", async () => {
       const message = await rejection(tailnet.headscale.client("not\na-key").users.list());
-      expect(message).toBe("Couldn't reach Headscale. Check that it's running and try again.");
+      expect(message).toBe("无法连接 Headscale。请确认它正在运行后重试。");
     });
 
     describe("users", () => {

@@ -30,8 +30,8 @@ function nameserverPath(split?: string) {
 function recordsWriteError(hasRecordsFile: boolean) {
   return new ActionError(
     hasRecordsFile
-      ? "The DNS records file at dns.extra_records_path is not writable by Headplane."
-      : "DNS records can only be changed through dns.extra_records_path.",
+      ? "Headplane 无法写入 dns.extra_records_path 指定的 DNS 记录文件。"
+      : "只能通过 dns.extra_records_path 更改 DNS 记录。",
     403,
   );
 }
@@ -50,24 +50,21 @@ export const dnsAction = createAction({
       dns: config.getDNSConfig(),
       patchConfig: async (patches: Parameters<typeof config.patch>[0]) => {
         if (!config.writable()) {
-          throw new ActionError("The Headscale configuration is read-only.", 403);
+          throw new ActionError("Headscale 配置是只读的。", 403);
         }
         await config.patch(patches);
         if (integration && !(await integration.onConfigChange(headscale))) {
-          throw new ActionError(
-            "Saved, but Headscale didn't come back after restarting. Check its logs.",
-            502,
-          );
+          throw new ActionError("已保存，但 Headscale 重启后没有恢复。请查看它的日志。", 502);
         }
       },
     };
   },
   intents: {
     rename_tailnet: {
-      fields: { name: text("Enter a tailnet name.") },
+      fields: { name: text("输入 Tailnet 名称。") },
       async handler(input, { patchConfig }) {
         await patchConfig([{ path: "dns.base_domain", value: input.name }]);
-        return ok("Tailnet renamed");
+        return ok("Tailnet 已重命名");
       },
     },
     toggle_magic: {
@@ -75,7 +72,7 @@ export const dnsAction = createAction({
       async handler(input, { patchConfig }) {
         const isEnabled = input.enabled === "true";
         await patchConfig([{ path: "dns.magic_dns", value: isEnabled }]);
-        return ok(isEnabled ? "Magic DNS enabled" : "Magic DNS disabled");
+        return ok(isEnabled ? "已启用 MagicDNS" : "已停用 MagicDNS");
       },
     },
     override_dns: {
@@ -84,11 +81,11 @@ export const dnsAction = createAction({
         const isEnabled = input.enabled === "true";
         // Headscale won't start overriding local DNS without a global nameserver.
         if (isEnabled && dns.nameservers.length === 0) {
-          throw new ActionError("Add a global nameserver before overriding local DNS.");
+          throw new ActionError("覆盖本地 DNS 前，请先添加全局名称服务器。");
         }
 
         await patchConfig([{ path: "dns.override_local_dns", value: isEnabled }]);
-        return ok("DNS override updated");
+        return ok("DNS 覆盖设置已更新");
       },
     },
     add_ns: {
@@ -98,13 +95,13 @@ export const dnsAction = createAction({
           ? (dns.splitDns[input.split_domain] ?? [])
           : dns.nameservers;
         if (servers.includes(input.nameserver)) {
-          return invalid({ nameserver: "This nameserver is already in the list." });
+          return invalid({ nameserver: "此名称服务器已在列表中。" });
         }
 
         await patchConfig([
           { path: nameserverPath(input.split_domain), value: [...servers, input.nameserver] },
         ]);
-        return ok("Nameserver added");
+        return ok("名称服务器已添加");
       },
     },
     remove_ns: {
@@ -114,15 +111,13 @@ export const dnsAction = createAction({
           ? (dns.splitDns[input.split_domain] ?? [])
           : dns.nameservers;
         if (!current.includes(input.nameserver)) {
-          throw new ActionError("This nameserver isn't in the list anymore.");
+          throw new ActionError("此名称服务器已不在列表中。");
         }
 
         const servers = current.filter((server) => server !== input.nameserver);
 
         if (!input.split_domain && servers.length === 0 && dns.overrideDns) {
-          throw new ActionError(
-            "Overriding local DNS needs a global nameserver. Turn off the override first.",
-          );
+          throw new ActionError("覆盖本地 DNS 需要全局名称服务器。请先关闭覆盖。");
         }
 
         // An empty split list is dropped so Headscale doesn't keep the domain.
@@ -132,7 +127,7 @@ export const dnsAction = createAction({
             value: input.split_domain && servers.length === 0 ? null : servers,
           },
         ]);
-        return ok("Nameserver removed");
+        return ok("名称服务器已移除");
       },
     },
     move_ns: {
@@ -146,7 +141,7 @@ export const dnsAction = createAction({
           ? (dns.splitDns[input.split_domain] ?? [])
           : dns.nameservers;
         if (!servers.includes(input.nameserver)) {
-          throw new ActionError("This nameserver isn't in the list anymore.");
+          throw new ActionError("此名称服务器已不在列表中。");
         }
 
         // moveItem hands back the same list when there's nowhere to move.
@@ -162,16 +157,16 @@ export const dnsAction = createAction({
       },
     },
     add_domain: {
-      fields: { domain: text("Enter a search domain.") },
+      fields: { domain: text("输入搜索域。") },
       async handler(input, { dns, patchConfig }) {
         if (dns.searchDomains.includes(input.domain)) {
-          return invalid({ domain: "This search domain is already in the list." });
+          return invalid({ domain: "此搜索域已在列表中。" });
         }
 
         await patchConfig([
           { path: "dns.search_domains", value: [...dns.searchDomains, input.domain] },
         ]);
-        return ok("Search domain added");
+        return ok("搜索域已添加");
       },
     },
     remove_domain: {
@@ -187,7 +182,7 @@ export const dnsAction = createAction({
             value: dns.searchDomains.filter((domain) => domain !== input.domain),
           },
         ]);
-        return ok("Search domain removed");
+        return ok("搜索域已移除");
       },
     },
     move_domain: {
@@ -210,8 +205,8 @@ export const dnsAction = createAction({
     },
     add_record: {
       fields: {
-        type: v.picklist(["A", "AAAA"], "Choose a record type."),
-        name: text("Enter a domain."),
+        type: v.picklist(["A", "AAAA"], "选择记录类型。"),
+        name: text("输入域名。"),
         value: v.string(),
       },
       async handler(input, { config, dns }) {
@@ -225,11 +220,11 @@ export const dnsAction = createAction({
         }
 
         if (dns.extraRecords.some((r) => r.name === input.name && r.type === input.type)) {
-          return invalid({ name: `This domain already has an ${input.type} record.` });
+          return invalid({ name: `此域名已有 ${input.type} 记录。` });
         }
 
         await config.addDNS({ name: input.name, type: input.type, value: value.data });
-        return ok("Record added");
+        return ok("记录已添加");
       },
     },
     remove_record: {
@@ -240,11 +235,11 @@ export const dnsAction = createAction({
         }
 
         if (!dns.extraRecords.some((r) => r.name === input.name && r.type === input.type)) {
-          throw new ActionError("This record isn't in the list anymore.");
+          throw new ActionError("此记录已不在列表中。");
         }
 
         await config.removeDNS({ name: input.name, type: input.type, value: "" });
-        return ok("Record removed");
+        return ok("记录已移除");
       },
     },
   },

@@ -137,7 +137,7 @@ describe("machines on a real tailnet", () => {
 
     const result = await machine({ intent: "rename", node_id: node.id, name: "boo" });
     expect(statusOf(result)).toBe(404);
-    expect(formError(result)).toBe("This machine no longer exists.");
+    expect(formError(result)).toBe("这台设备已不存在。");
   });
 });
 
@@ -246,7 +246,7 @@ describe.for(testedVersions())("machine owners and expiry on Headscale %s", (ver
       expect(statusOf(result)).toBe(200);
       expect((await node.machine()).expiry).toBeNull();
     } else {
-      expect(formError(result)).toBe("Turning off key expiry needs Headscale 0.29 or newer.");
+      expect(formError(result)).toBe("关闭密钥过期需要 Headscale 0.29 或更高版本。");
     }
 
     expect((await node.status()).BackendState).toBe("Running");

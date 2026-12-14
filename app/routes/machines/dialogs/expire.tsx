@@ -10,14 +10,14 @@ interface ExpireProps {
 export default function Expire({ machine, isOpen, setIsOpen }: ExpireProps) {
   return (
     <ActionDialog
-      description="The machine disconnects from your tailnet until someone signs in on it again."
+      description="设备会断开与 Tailnet 的连接，直到有人再次在该设备上登录。"
       fields={{ node_id: machine.id }}
       intent="expire"
       isDestructive
       onOpenChange={setIsOpen}
       open={isOpen}
-      submitLabel="Expire"
-      title={`Expire ${machine.givenName}?`}
+      submitLabel="设为过期"
+      title={`将 ${machine.givenName} 设为过期？`}
     />
   );
 }

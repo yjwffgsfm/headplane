@@ -129,13 +129,8 @@ export default function AppLayout({ loaderData }: Route.ComponentProps) {
       />
       <main className="container mt-4 mb-24 overscroll-contain">
         {!loaderData.isHealthy && (
-          <Callout
-            className="mb-4"
-            icon={<CloudOff />}
-            title="Can't reach Headscale"
-            variant="error"
-          >
-            Some data may be out of date, and changes won't save until it's back.
+          <Callout className="mb-4" icon={<CloudOff />} title="无法连接 Headscale" variant="error">
+            部分数据可能已过期，且在它恢复之前更改无法保存。
           </Callout>
         )}
         <Outlet />

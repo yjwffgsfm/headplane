@@ -247,7 +247,7 @@ describe("linking accounts to Headscale users", () => {
     });
 
     expect(result).toMatchObject({
-      data: { errors: { form: "That Headscale user no longer exists." } },
+      data: { errors: { form: "该 Headscale 用户已不存在。" } },
     });
     expect((await headplaneUser(member.userId))?.headscale_user_id).toBeNull();
   });

@@ -17,9 +17,7 @@ describe("headscaleErrorMessage", () => {
       },
     };
 
-    expect(headscaleErrorMessage(error)).toBe(
-      "Couldn't reach Headscale. Check that it's running and try again.",
-    );
+    expect(headscaleErrorMessage(error)).toBe("无法连接 Headscale。请确认它正在运行后重试。");
   });
 
   test("prefers the JSON message from Headscale", () => {

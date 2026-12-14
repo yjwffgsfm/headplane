@@ -10,16 +10,13 @@ export function ExitNodeTag({ isEnabled }: ExitNodeTagProps) {
     <Tooltip
       content={
         isEnabled ? (
-          <>This machine is acting as an exit node.</>
+          <>这台设备正在充当出口节点。</>
         ) : (
-          <>
-            This machine is requesting to be used as an exit node. Review it from "Edit route
-            settings" in the machine's menu.
-          </>
+          <>这台设备正在申请作为出口节点使用。在设备菜单的「编辑路由设置」中审核。</>
         )
       }
     >
-      <Chip text="Exit node" variant={isEnabled ? "neutral" : "warn"} />
+      <Chip text="出口节点" variant={isEnabled ? "neutral" : "warn"} />
     </Tooltip>
   );
 }

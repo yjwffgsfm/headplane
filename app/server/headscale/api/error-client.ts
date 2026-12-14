@@ -80,7 +80,7 @@ export function headscaleErrorMessage(error: unknown): string | undefined {
   }
 
   if (isConnectionError(error.data)) {
-    return "Couldn't reach Headscale. Check that it's running and try again.";
+    return "无法连接 Headscale。请确认它正在运行后重试。";
   }
 
   if (!isApiError(error.data)) {

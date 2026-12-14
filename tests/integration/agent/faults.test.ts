@@ -59,7 +59,7 @@ for (const version of testedVersions()) {
       });
 
       expect(agent.lastSync().syncedAt).toBeNull();
-      expect(agent.lastSync().error).toMatch(/reach Headscale/);
+      expect(agent.lastSync().error).toMatch(/无法连接 Headscale/);
       expect(agentProcessCount()).toBe(0);
       expect(await harness.nodes()).toHaveLength(0);
       expect(await harness.authKeys()).toHaveLength(0);
@@ -78,7 +78,7 @@ for (const version of testedVersions()) {
 
       harness.proxy.setMode("down");
       await syncWithin(agent, SYNC_DEADLINE_MS);
-      expect(agent.lastSync().error).toMatch(/reach Headscale/);
+      expect(agent.lastSync().error).toMatch(/无法连接 Headscale/);
       expect(agent.lastSync().syncedAt).toEqual(syncedAt);
       expect(agentProcessCount()).toBe(1);
 
