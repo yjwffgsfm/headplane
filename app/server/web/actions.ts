@@ -44,7 +44,7 @@ export function createAction<
       const name = String(values.intent ?? "");
 
       if (!Object.hasOwn(options.intents, name)) {
-        return invalid({ form: "This action isn't supported." });
+        return invalid({ form: "不支持此操作。" });
       }
 
       const intent = options.intents[name] as Intent<v.ObjectEntries, C>;

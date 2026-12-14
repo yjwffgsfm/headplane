@@ -33,7 +33,7 @@ test("an API key is refused when only SSO is allowed", async () => {
 
   expect(await app.call(action, "/login", { form: { api_key: "hskey-api-anything" } })).toEqual({
     success: false,
-    message: "Signing in with an API key is turned off. Continue with SSO.",
+    message: "已关闭 API 密钥登录，请改用 SSO。",
   });
 });
 
@@ -43,6 +43,6 @@ test("an API key is still checked while SSO is unreachable", async () => {
   // Gets as far as asking Headscale, which isn't running either.
   expect(await app.call(action, "/login", { form: { api_key: "hskey-api-anything" } })).toEqual({
     success: false,
-    message: "Couldn't check the API key. See the server logs.",
+    message: "无法校验 API 密钥，请查看服务器日志。",
   });
 });

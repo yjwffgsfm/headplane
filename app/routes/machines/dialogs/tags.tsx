@@ -29,7 +29,7 @@ export default function Tags({ machine, isOpen, setIsOpen, existingTags, policyT
         <>
           标签让访问控制策略可以按角色引用设备。{" "}
           <Link external styled to="https://tailscale.com/kb/1068/acl-tags">
-            Docs
+            文档
           </Link>
         </>
       }

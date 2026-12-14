@@ -147,9 +147,7 @@ export const dnsAction = createAction({
         // moveItem hands back the same list when there's nowhere to move.
         const moved = moveItem(servers, input.nameserver, input.direction);
         if (moved === servers) {
-          throw new ActionError(
-            `This nameserver is already at the ${input.direction === "up" ? "top" : "bottom"}.`,
-          );
+          throw new ActionError(`此名称服务器已在${input.direction === "up" ? "最前" : "最后"}。`);
         }
 
         await patchConfig([{ path: nameserverPath(input.split_domain), value: moved }]);
@@ -173,7 +171,7 @@ export const dnsAction = createAction({
       fields: { domain: v.string() },
       async handler(input, { dns, patchConfig }) {
         if (!dns.searchDomains.includes(input.domain)) {
-          throw new ActionError("This search domain isn't in the list anymore.");
+          throw new ActionError("此搜索域已不在列表中。");
         }
 
         await patchConfig([
@@ -189,14 +187,12 @@ export const dnsAction = createAction({
       fields: { domain: v.string(), direction: v.picklist(["up", "down"]) },
       async handler(input, { dns, patchConfig }) {
         if (!dns.searchDomains.includes(input.domain)) {
-          throw new ActionError("This search domain isn't in the list anymore.");
+          throw new ActionError("此搜索域已不在列表中。");
         }
 
         const moved = moveItem(dns.searchDomains, input.domain, input.direction);
         if (moved === dns.searchDomains) {
-          throw new ActionError(
-            `This search domain is already at the ${input.direction === "up" ? "top" : "bottom"}.`,
-          );
+          throw new ActionError(`此搜索域已在${input.direction === "up" ? "最前" : "最后"}。`);
         }
 
         await patchConfig([{ path: "dns.search_domains", value: moved }]);
