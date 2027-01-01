@@ -253,28 +253,28 @@ export default function Page({ loaderData }: Route.ComponentProps) {
         }
         description={
           <>
-            Devices connected to your tailnet.{" "}
+           已连接到你的 Tailnet 的设备。{" "}
             <Link external styled to="https://tailscale.com/kb/1372/manage-devices">
-              Docs
+              文档
             </Link>
           </>
         }
-        title="Machines"
+        title="设备"
       />
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <MachineSearch initialQuery={searchQuery} key={key} onSearch={search} />
         <MachineFilters users={loaderData.users} populatedNodes={loaderData.populatedNodes} />
         <span className="text-muted ml-auto text-xs whitespace-nowrap tabular-nums">
           {searchQuery || hasActiveFilters
-            ? `Showing ${filteredAndSortedNodes.length} of ${loaderData.populatedNodes.length} machines`
-            : `${loaderData.populatedNodes.length} machines`}
+            ? `显示 ${filteredAndSortedNodes.length} / ${loaderData.populatedNodes.length} 台设备`
+            : `${loaderData.populatedNodes.length} 台设备`}
         </span>
       </div>
       <Table>
         <thead>
           <tr>
             <SortHeader field="name" {...sortProps}>
-              Name
+              名称
             </SortHeader>
             <SortHeader
               className="w-1/4"
@@ -285,8 +285,7 @@ export default function Page({ loaderData }: Route.ComponentProps) {
                     <Tooltip
                       content={
                         <span className="font-normal">
-                          Since MagicDNS is enabled, you can access devices based on their name and
-                          also at <Code>[name].{loaderData.magic}</Code>
+                          启用 MagicDNS 后，你可以按设备名称访问设备，也可以通过 <Code>[name].{loaderData.magic}</Code> 访问。
                         </span>
                       }
                     >
@@ -297,18 +296,18 @@ export default function Page({ loaderData }: Route.ComponentProps) {
               }
               {...sortProps}
             >
-              Addresses
+              地址
             </SortHeader>
             {loaderData.agent !== undefined ? (
               <SortHeader field="version" {...sortProps}>
-                Version
+                版本
               </SortHeader>
             ) : undefined}
             <SortHeader field="lastSeen" {...sortProps}>
-              Last seen
+              最后在线
             </SortHeader>
             <TableHeader className="w-12">
-              <span className="sr-only">Actions</span>
+              <span className="sr-only">操作</span>
             </TableHeader>
           </tr>
         </thead>
@@ -319,7 +318,7 @@ export default function Page({ loaderData }: Route.ComponentProps) {
                 className="text-muted py-8 text-center"
                 colSpan={loaderData.agent !== undefined ? 5 : 4}
               >
-                No machines match the current filters
+                没有符合当前筛选条件的设备
               </TableCell>
             </tr>
           ) : (

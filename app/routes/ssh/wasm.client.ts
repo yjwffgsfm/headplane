@@ -47,7 +47,7 @@ export async function connectTailnet(config: TailnetConfig): Promise<IPN> {
   const module = await WebAssembly.instantiateStreaming(response, go.importObject);
 
   // The Go process parks on a channel forever, so returning means it died.
-  go.run(module.instance).then(() => config.onPanic("Unexpected shutdown"));
+  go.run(module.instance).then(() => config.onPanic("意外关闭"));
 
   const ipn = newIPN({
     controlURL: config.controlURL,

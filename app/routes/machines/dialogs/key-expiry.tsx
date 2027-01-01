@@ -16,15 +16,15 @@ export default function KeyExpiry({ machine, isOpen, setIsOpen }: KeyExpiryProps
     <ActionDialog
       description={
         isDisabling
-          ? "The machine stays signed in until you expire or remove it."
-          : `The machine has to sign in again in ${KEY_EXPIRY_DAYS} days, when its key expires.`
+          ? "此设备会保持登录状态，直到你将其设为过期或移除。"
+          : `此设备必须在 ${KEY_EXPIRY_DAYS} 天后密钥过期时重新登录。`
       }
       fields={{ node_id: machine.id, disable_expiry: String(isDisabling) }}
       intent="toggle_expiry"
       onOpenChange={setIsOpen}
       open={isOpen}
-      submitLabel={isDisabling ? "Disable key expiry" : "Enable key expiry"}
-      title={`${isDisabling ? "Disable" : "Enable"} key expiry for ${machine.givenName}?`}
+      submitLabel={isDisabling ? "禁用密钥过期" : "启用密钥过期"}
+      title={`要为 ${machine.givenName} ${isDisabling ? "禁用" : "启用"}密钥过期吗？`}
     />
   );
 }
